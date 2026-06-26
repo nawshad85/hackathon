@@ -106,22 +106,63 @@ sh run.sh
 pytest
 ```
 
+## Vercel Deployment
+
+Commit and push the deployment files:
+
+```bash
+git add .
+git commit -m "Prepare FastAPI backend for Vercel"
+git push
+```
+
+Then deploy from the Vercel dashboard:
+
+- Go to Vercel dashboard
+- Add New Project
+- Import the GitHub repo
+- Framework Preset: Other
+- Install Command: `pip install -r requirements.txt`
+- Build Command: leave empty
+- Output Directory: leave empty
+- Deploy
+
+After deployment, test:
+
+```txt
+https://YOUR-VERCEL-URL.vercel.app/health
+```
+
+Expected:
+
+```json
+{"status":"ok"}
+```
+
+The hackathon submission URL should be the base URL only:
+
+```txt
+https://YOUR-VERCEL-URL.vercel.app
+```
+
+Do not submit `/docs` as the hackathon URL.
+
 ## Curl Examples
 
 Health:
 
 ```bash
-curl http://localhost:8000/health
+curl https://YOUR-VERCEL-URL.vercel.app/health
 ```
 
 Analyze ticket:
 
 ```bash
-curl -X POST http://localhost:8000/analyze-ticket \
+curl -X POST "https://YOUR-VERCEL-URL.vercel.app/analyze-ticket" \
   -H "Content-Type: application/json" \
   -d '{
     "ticket_id": "TKT-001",
-    "complaint": "I sent 5000 taka to wrong number +8801719876543 today.",
+    "complaint": "I sent 5000 taka to the wrong number",
     "language": "en",
     "channel": "in_app_chat",
     "user_type": "customer",
@@ -134,8 +175,7 @@ curl -X POST http://localhost:8000/analyze-ticket \
         "counterparty": "+8801719876543",
         "status": "completed"
       }
-    ],
-    "metadata": {}
+    ]
   }'
 ```
 
